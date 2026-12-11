@@ -1,12 +1,24 @@
 # Concilia
 
-Concilia ayuda a equipos de facturación, cobranza y contabilidad a explicar **cuánto debe cada cliente hoy y qué movimientos explican ese saldo**. Una factura aceptada conserva su importe original. Desde ella se pueden seguir la nota de crédito, el abono bancario, su distribución y cualquier reversión hasta el estado de cuenta, en PEN o USD.
+[![CI de main](https://github.com/fmarquezrojas-dev/concilia/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fmarquezrojas-dev/concilia/actions/workflows/ci.yml?query=branch%3Amain)
+
+**¿Cuánto debe el cliente y cuánto de su abono queda por aplicar?** Concilia permite seguir un ingreso bancario hasta cada factura y ver cómo cambia el estado de cuenta al corregir una aplicación.
+
+[**Ver el video · Un abono de S/ 90 entre dos facturas (1 min 08 s)**](docs/recorridos/abono-90-soles.mp4)
+
+En esta grabación, Librería Demo tiene dos facturas de S/ 50 y un único abono confirmado, **ABONO-090**. Todos los datos son sintéticos.
+
+| Operación | Deuda del cliente | Disponible del abono |
+| --- | ---: | ---: |
+| Antes de distribuir el abono | S/ 100 | S/ 90 |
+| Aplicar S/ 25 a la primera factura y S/ 50 a la segunda | S/ 25 | S/ 15 |
+| Revertir los S/ 25 aplicados por error a la primera | **S/ 50** | **S/ 40** |
+
+[![Estado de cuenta después de la reversión. La primera factura queda con S/ 50 pendientes, la segunda está pagada y ABONO-090 conserva S/ 40 disponibles. Abrir el video.](docs/recorridos/estado-de-cuenta.webp)](docs/recorridos/abono-90-soles.mp4)
+
+Los S/ 25 revertidos vuelven al mismo abono y se suman a los S/ 15 que quedaban. La segunda factura conserva su pago completo. [Prueba de distribución y reversión](backend/tests/Feature/BankReceiptsTest.php) · [Implementación de tesorería](backend/app/Actions/Treasury/BankReceipts.php)
 
 [Recorrido de una venta](#recorrido-del-comprobante-al-estado-de-cuenta) · [Capturas por funcionalidad](#guía-visual-por-tarea) · [Instalar en local](#instalación-local) · [Ficha técnica en PDF](docs/ficha/Concilia-v1.5.1.pdf) · [Word editable](docs/ficha/Concilia-v1.5.1.docx)
-
-[![Resumen de Concilia con las secciones Comprobantes, Cuentas por cobrar, Incidencias y Cobros bancarios y los indicadores de emisión del período](docs/images/recorrido/resumen.webp)](docs/images/recorrido/resumen.webp)
-
-*Resumen de Demo Alfa. La actividad del período separa emisión bruta, notas aceptadas, emisión neta y dinero cobrado.*
 
 ## Recorrido del comprobante al estado de cuenta
 
@@ -17,8 +29,6 @@ Concilia ayuda a equipos de facturación, cobranza y contabilidad a explicar **c
 | [3. Tesorería → Cobros bancarios](docs/guia-producto.md#tesorería--cobros-bancarios) | Registre y confirme manualmente un abono, identifique al cliente y distribuya su importe. Cada factura recibe su parte. Una reversión devuelve disponible al mismo abono y deja evidencia. |
 | [4. Nota de crédito](docs/guia-producto.md#facturación) | Desde el documento aceptado, seleccione líneas completas. La solicitud reserva las líneas. La aceptación de la nota reduce la deuda y queda enlazada al original. |
 | [5. Clientes → Estado de cuenta](docs/guia-producto.md#estado-de-cuenta-por-cliente) | Compare los saldos por comprobante y abra sus movimientos. La consulta e impresión distinguen deuda, exceso y abonos disponibles. El período filtra los movimientos y el saldo se calcula al consultar. |
-
-**Un caso comprobado.** Dos facturas de 50,00 PEN recibieron 25,00 y 50,00 de un único abono de 90,00 PEN. Al revertir la primera aplicación quedaron 50,00 PEN de deuda y 40,00 PEN disponibles en el abono. Detalle, cartera y estado de cuenta coincidieron. [Informe de validación](docs/testing/test-report.md)
 
 ## Guía visual por tarea
 
