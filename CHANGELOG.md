@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-10
+
+Revenia pasa a llamarse Concilia. La interfaz usa el monograma C. El repositorio, las capturas del README y la ficha del producto llevan el nuevo nombre.
+
 ## Mantenimiento posterior a v0.1.0-rc.2
 
 - La ficha técnica 1.5.1 y la guía describen las consultas locales de cobranza, sus permisos y la revocación.
@@ -23,7 +27,7 @@ Documentacion de producto, arquitectura, decisiones con pruebas, arranque reprod
 
 ## 2026-11-13
 
-### Cambio de nombre de Facturly a Concilia
+### Cambio de nombre de Facturly a Revenia
 
 Interfaz, monograma R, favicon, metadatos, paquetes raiz y marca de nuevos PDF/correos actualizados. Se preservaron datos, documentos historicos, credenciales y configuracion operativa. Compose, bases, cookies y prefijos conservan identificadores facturly por compatibilidad.
 
