@@ -4,7 +4,7 @@
 
 **¿Cuánto debe el cliente y cuánto de su abono queda por aplicar?** Concilia permite seguir un ingreso bancario hasta cada factura y ver cómo cambia el estado de cuenta al corregir una aplicación.
 
-[**Ver el video · Un abono de S/ 90 entre dos facturas (1 min 08 s)**](docs/recorridos/abono-90-soles.mp4)
+[**Ver el video · Un abono de S/ 90 entre dos facturas (1 min 08 s)**](https://cdn.jsdelivr.net/gh/fmarquezrojas-dev/concilia@e2856ac65a00e76a40bf42b9dea848f0657aa384/docs/recorridos/abono-90-soles.mp4) · [Archivo MP4 en GitHub](docs/recorridos/abono-90-soles.mp4)
 
 En esta grabación, Librería Demo tiene dos facturas de S/ 50 y un único abono confirmado, **ABONO-090**. Todos los datos son sintéticos.
 
@@ -14,7 +14,7 @@ En esta grabación, Librería Demo tiene dos facturas de S/ 50 y un único abono
 | Aplicar S/ 25 a la primera factura y S/ 50 a la segunda | S/ 25 | S/ 15 |
 | Revertir los S/ 25 aplicados por error a la primera | **S/ 50** | **S/ 40** |
 
-[![Estado de cuenta después de la reversión. La primera factura queda con S/ 50 pendientes, la segunda está pagada y ABONO-090 conserva S/ 40 disponibles. Abrir el video.](docs/recorridos/estado-de-cuenta.webp)](docs/recorridos/abono-90-soles.mp4)
+[![Estado de cuenta después de la reversión. La primera factura queda con S/ 50 pendientes, la segunda está pagada y ABONO-090 conserva S/ 40 disponibles. Abrir el video.](docs/recorridos/estado-de-cuenta.webp)](https://cdn.jsdelivr.net/gh/fmarquezrojas-dev/concilia@e2856ac65a00e76a40bf42b9dea848f0657aa384/docs/recorridos/abono-90-soles.mp4)
 
 Los S/ 25 revertidos vuelven al mismo abono y se suman a los S/ 15 que quedaban. La segunda factura conserva su pago completo. [Prueba de distribución y reversión](backend/tests/Feature/BankReceiptsTest.php) · [Implementación de tesorería](backend/app/Actions/Treasury/BankReceipts.php)
 
