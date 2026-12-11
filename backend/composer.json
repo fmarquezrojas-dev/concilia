@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "revenia/revenia",
+    "name": "concilia/concilia",
     "type": "project",
     "description": "Facturación y cobranza para empresas",
     "keywords": [

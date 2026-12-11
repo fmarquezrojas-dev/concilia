@@ -21,7 +21,7 @@ final class BusinessAccess
 
     public static function requireCredential(): string
     {
-        $secret = getenv('REVENIA_MCP_TOKEN');
+        $secret = getenv('CONCILIA_MCP_TOKEN');
         if (! is_string($secret) || ! preg_match('/\Arv_mcp_[a-f0-9]{64}\z/', $secret)) {
             throw new AuthorizationException;
         }

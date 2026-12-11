@@ -5,10 +5,10 @@ const path = require('node:path')
 const { execFileSync } = require('node:child_process')
 
 async function main() {
-  if (process.env.GITHUB_ACTIONS !== 'true' || !/^revenia-install-\d+-\d+$/.test(process.env.COMPOSE_PROJECT_NAME || '')) {
+  if (process.env.GITHUB_ACTIONS !== 'true' || !/^concilia-install-\d+-\d+$/.test(process.env.COMPOSE_PROJECT_NAME || '')) {
     throw new Error('La captura requiere el proyecto aislado de GitHub Actions.')
   }
-  const output = path.join(process.env.RUNNER_TEMP, 'revenia-gallery')
+  const output = path.join(process.env.RUNNER_TEMP, 'concilia-gallery')
   fs.mkdirSync(output)
   const compose = (...args) => execFileSync('docker', ['compose', ...args], { encoding: 'utf8' })
   for (const example of ['galeria-venta', 'galeria-ajuste']) {
@@ -16,7 +16,7 @@ async function main() {
   }
   const cluster = compose('exec', '-T', 'db', 'psql', '-XAtq', '-U', 'facturly', '-d', 'facturly', '-c',
     'select system_identifier from pg_control_system()').trim()
-  const ids = JSON.parse(execFileSync('docker', ['compose', 'exec', '-T', '-e', 'REVENIA_GALLERY_CLUSTER='+cluster, 'app', 'php'],
+  const ids = JSON.parse(execFileSync('docker', ['compose', 'exec', '-T', '-e', 'CONCILIA_GALLERY_CLUSTER='+cluster, 'app', 'php'],
     { input: fs.readFileSync(path.join(__dirname, 'fixtures.php')), encoding: 'utf8' }))
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] })
   try {

@@ -2,8 +2,8 @@
 [CmdletBinding()]
 param(
     [ValidateSet('Backup','Restore','Verify','Migrate','Remove')][string]$Action = 'Backup',
-    [string]$Destination = (Join-Path $env:LOCALAPPDATA 'Revenia\Respaldos'),
-    [string]$RecoveryRoot = (Join-Path $env:LOCALAPPDATA 'Revenia\Recuperaciones'),
+    [string]$Destination = (Join-Path $env:LOCALAPPDATA 'Concilia\Respaldos'),
+    [string]$RecoveryRoot = (Join-Path $env:LOCALAPPDATA 'Concilia\Recuperaciones'),
     [string]$Package,
     [string]$Instance,
     [ValidatePattern('^[a-fA-F0-9]{64}$')][string]$ExpectedManifestHash,
@@ -16,8 +16,8 @@ param(
 . (Join-Path $PSScriptRoot 'recovery/backup.ps1')
 . (Join-Path $PSScriptRoot 'recovery/restore.ps1')
 switch ($Action) {
-    Backup { Invoke-ExclusiveOperation ('origen:'+$Repo) { Backup-Revenia } }
-    Restore { Restore-Revenia }
+    Backup { Invoke-ExclusiveOperation ('origen:'+$Repo) { Backup-Concilia } }
+    Restore { Restore-Concilia }
     default { Invoke-ExclusiveOperation (ExternalPath $Instance) { Manage-Recovery $Action } }
 }
 

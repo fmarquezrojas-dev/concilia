@@ -1,8 +1,8 @@
-# Documentación de Revenia
+# Documentación de Concilia
 
 ## Documentación técnica v1.5.1
 
-[Ficha editable en Word](ficha/Revenia-v1.5.1.docx) · [Ficha en PDF](ficha/Revenia-v1.5.1.pdf) · [Guía de producto por rol](guia-producto.md) · [Recorrido visual](../README.md#guía-visual-por-tarea)
+[Ficha editable en Word](ficha/Concilia-v1.5.1.docx) · [Ficha en PDF](ficha/Concilia-v1.5.1.pdf) · [Guía de producto por rol](guia-producto.md) · [Recorrido visual](../README.md#guía-visual-por-tarea)
 
 La [captura de Resumen utilizada en la ficha técnica](images/resumen-cartera.png) corresponde al ensayo de navegador del bloque 11.
 

@@ -1,6 +1,6 @@
 # Emision tributaria simulada
 
-Revenia registra y procesa facturas (01) y boletas (03). No conecta con SUNAT,
+Concilia registra y procesa facturas (01) y boletas (03). No conecta con SUNAT,
 no genera documentos tributariamente validos, XML, firma, PDF ni correo.
 
 ## Estados

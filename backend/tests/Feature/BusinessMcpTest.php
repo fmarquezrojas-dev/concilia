@@ -36,7 +36,7 @@ class BusinessMcpTest extends TestCase
 
     protected function tearDown(): void
     {
-        putenv('REVENIA_MCP_TOKEN');
+        putenv('CONCILIA_MCP_TOKEN');
         parent::tearDown();
     }
 
@@ -46,7 +46,7 @@ class BusinessMcpTest extends TestCase
         $user = User::factory()->create(['role' => 'accountant']);
         $other = User::factory()->create();
         $secret = 'rv_mcp_'.bin2hex(random_bytes(32));
-        putenv('REVENIA_MCP_TOKEN='.$secret);
+        putenv('CONCILIA_MCP_TOKEN='.$secret);
         $token = BusinessAccess::tokens($user)->create(['name' => BusinessAccess::NAME, 'token' => hash('sha256', $secret),
             'abilities' => [BusinessAccess::SCOPE, 'company:'.$user->company_id], 'expires_at' => now()->addDay()]);
 
@@ -80,7 +80,7 @@ class BusinessMcpTest extends TestCase
             ->assertHasErrors(['Parámetros no válidos. Revise filters.']);
         $this->withToken($secret)->getJson('/api/v1/dashboard')->assertUnauthorized();
 
-        $denied = ['Acceso denegado. Revise la autorización local de Revenia.'];
+        $denied = ['Acceso denegado. Revise la autorización local de Concilia.'];
         $user->update(['is_active' => false]);
         BusinessServer::tool(ResumenCobranza::class)->assertHasErrors($denied);
         $user->update(['is_active' => true]);
@@ -102,8 +102,8 @@ class BusinessMcpTest extends TestCase
             if ($secret !== null) {
                 $args['digest'] = hash('sha256', $secret);
             }
-            $this->artisan('revenia:mcp-access', $args)->expectsQuestion('Correo de su cuenta Revenia', $user->email)
-                ->expectsQuestion('Contraseña de Revenia', 'password-for-synthetic-account')->assertSuccessful();
+            $this->artisan('concilia:mcp-access', $args)->expectsQuestion('Correo de su cuenta Concilia', $user->email)
+                ->expectsQuestion('Contraseña de Concilia', 'password-for-synthetic-account')->assertSuccessful();
         };
         $first = 'rv_mcp_'.bin2hex(random_bytes(32));
         $second = 'rv_mcp_'.bin2hex(random_bytes(32));
@@ -114,7 +114,7 @@ class BusinessMcpTest extends TestCase
             $run('grant', $second);
             $this->assertSame($user->id, BusinessAccess::user($second)->id);
             $this->assertSame(1, BusinessAccess::tokens($user)->count());
-            putenv('REVENIA_MCP_TOKEN='.$first);
+            putenv('CONCILIA_MCP_TOKEN='.$first);
             BusinessServer::tool(ResumenCobranza::class)->assertHasErrors(['Acceso denegado.']);
             $run('revoke');
             $this->assertSame(0, BusinessAccess::tokens($user)->count());
@@ -133,13 +133,13 @@ class BusinessMcpTest extends TestCase
             'abilities' => json_encode(['revenia:business:read', 'company:'.$user->company_id], JSON_THROW_ON_ERROR),
             'expires_at' => now()->addDay(),
         ]);
-        putenv('REVENIA_MCP_TOKEN='.$secret);
+        putenv('CONCILIA_MCP_TOKEN='.$secret);
         BusinessServer::tool(ResumenCobranza::class)->assertOk();
         app()->detectEnvironment(fn () => 'local');
         try {
-            $this->artisan('revenia:mcp-access', ['action' => 'revoke'])
-                ->expectsQuestion('Correo de su cuenta Revenia', $user->email)
-                ->expectsQuestion('Contraseña de Revenia', 'synthetic-password')->assertSuccessful();
+            $this->artisan('concilia:mcp-access', ['action' => 'revoke'])
+                ->expectsQuestion('Correo de su cuenta Concilia', $user->email)
+                ->expectsQuestion('Contraseña de Concilia', 'synthetic-password')->assertSuccessful();
             BusinessServer::tool(ResumenCobranza::class)->assertHasErrors(['Acceso denegado.']);
         } finally {
             app()->detectEnvironment(fn () => 'testing');

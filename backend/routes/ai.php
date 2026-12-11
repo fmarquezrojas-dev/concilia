@@ -4,5 +4,5 @@ use App\Mcp\BusinessServer;
 use Laravel\Mcp\Facades\Mcp;
 
 if (app()->runningInConsole() && app()->environment('local')) {
-    Mcp::local('revenia', BusinessServer::class);
+    Mcp::local('concilia', BusinessServer::class);
 }

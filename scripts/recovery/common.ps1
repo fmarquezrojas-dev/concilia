@@ -146,7 +146,7 @@ function ValidatePackage([string]$Path,[string]$Expected) {
     $sha = Digest $manifestPath
     if ($sha -cne [IO.File]::ReadAllText((Join-Path $base 'manifest.sha256')).Trim() -or ($Expected -and $Expected.ToLowerInvariant() -cne $sha)) { throw 'El manifiesto no coincide con su huella.' }
     $m = ReadJson $manifestPath
-    if ($m.format -cne 'revenia-backup-1' -or $m.status -cne 'complete' -or @($m.files).Count -ne 4) { throw 'Formato de respaldo no valido.' }
+    if ($m.format -cnotin @('concilia-backup-1', 'revenia-backup-1') -or $m.status -cne 'complete' -or @($m.files).Count -ne 4) { throw 'Formato de respaldo no valido.' }
     foreach ($name in (PackageFiles)) {
         $items = @($m.files | Where-Object { $_.name -ceq $name })
         $p = Join-Path $base $name

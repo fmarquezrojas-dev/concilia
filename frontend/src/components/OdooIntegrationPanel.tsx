@@ -109,7 +109,7 @@ export default function OdooIntegrationPanel({
       {data && (
         <>
           <p>
-            Empresa de Revenia · <code>{data.tenant}</code>
+            Empresa de Concilia · <code>{data.tenant}</code>
           </p>
           <p>
             {!data.available
@@ -240,7 +240,7 @@ export default function OdooIntegrationPanel({
                     </>
                   ) : (
                     <label>
-                      Referencia en Revenia
+                      Referencia en Concilia
                       <select key={kind} name="source">
                         {sources[kind].map((s) => (
                           <option key={s}>{s}</option>
@@ -263,7 +263,7 @@ export default function OdooIntegrationPanel({
                     <thead>
                       <tr>
                         <th>Tipo</th>
-                        <th>Referencia en Revenia</th>
+                        <th>Referencia en Concilia</th>
                         <th>ID en Odoo</th>
                         <th>Acción</th>
                       </tr>

@@ -20,7 +20,7 @@ if (!in_array($path, ['/', '/resultado.json'], true)) {
 $expected = @file_get_contents('/run/viewer.sha256');
 if ($expected === false || ($_SERVER['PHP_AUTH_USER'] ?? '') !== 'operador'
     || !hash_equals(trim($expected), hash('sha256', $_SERVER['PHP_AUTH_PW'] ?? ''))) {
-    header('WWW-Authenticate: Basic realm="Revenia - Recuperacion", charset="UTF-8"');
+    header('WWW-Authenticate: Basic realm="Concilia - Recuperacion", charset="UTF-8"');
     http_response_code(401);
     exit;
 }
@@ -39,7 +39,7 @@ header('Content-Type: text/html; charset=UTF-8');
 $data = json_decode($report, true, flags: JSON_THROW_ON_ERROR);
 function esc(mixed $value): string { return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 ?>
-<!doctype html><html lang="es"><meta charset="utf-8"><title>Revenia · Respaldo y restauración</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Concilia · Respaldo y restauración</title>
 <main><h1>Respaldo y restauración</h1><p>Instancia aislada de revisión · <?= esc($data['project']) ?></p>
 <dl><?php foreach (['package'=>'Integridad del paquete','postgres'=>'Restauración de PostgreSQL','files'=>'Archivos privados','relations'=>'Relaciones','baseline'=>'Comparación con el respaldo','functional'=>'Validación funcional'] as $key=>$label): ?>
 <dt><?= esc($label) ?></dt><dd><?= esc($data[$key]) ?></dd><?php endforeach ?></dl>

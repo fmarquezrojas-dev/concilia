@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Revenia - Comprobantes, cobranza y cartera",
+    "title": "Concilia - Comprobantes, cobranza y cartera",
     "version": "1.12.0",
     "description": "Catalogos y comprobantes 01/03 con importes enteros, numeracion transaccional, idempotencia, outbox y proveedor simulado. Sin conexion SUNAT ni validez tributaria. Sanctum por sesion; CSRF en escrituras. Owner/issuer emiten y reintentan; accountant consulta. PDF privado y correo de comprobantes accepted, con estados independientes y destino controlado de demostracion. Cobranza Checkout Pro de pruebas, deshabilitada sin configuracion; ver docs/api/cobranza.md. Planes, periodos y cuotas de emision; pagos unicos de suscripcion separados de cobranza. Notas 07 por líneas históricas completas, con reserva y aplicación al aceptar. Cartera actual por vencimiento en America/Lima y sesión recordada voluntaria. Cobros con receptor por empresa, suscripciones con receptor de plataforma y conciliación de pagos. Incidencias operativas por empresa con historial y recuperación por rol. Conector opcional de Odoo Community 18.0 por empresa."
   },
@@ -1939,7 +1939,7 @@
     },
     "/api/v1/webhooks/mercadopago": {
       "post": {
-        "summary": "Webhook de pagos de suscripciones a Revenia",
+        "summary": "Webhook de pagos de suscripciones a Concilia",
         "security": [],
         "parameters": [
           {

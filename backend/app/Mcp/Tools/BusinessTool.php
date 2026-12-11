@@ -59,7 +59,7 @@ abstract class BusinessTool extends Tool
         } catch (AuthorizationException) {
             $result = 'acceso_denegado';
 
-            return Response::error('Acceso denegado. Revise la autorización local de Revenia.');
+            return Response::error('Acceso denegado. Revise la autorización local de Concilia.');
         } catch (ModelNotFoundException) {
             $result = 'no_encontrado';
 
@@ -72,12 +72,12 @@ abstract class BusinessTool extends Tool
             if (in_array($exception->getCode(), ['42P01', '42703'], true)) {
                 $result = 'esquema_pendiente';
 
-                return Response::error('Revise las migraciones pendientes de Revenia antes de utilizar esta consulta.');
+                return Response::error('Revise las migraciones pendientes de Concilia antes de utilizar esta consulta.');
             }
 
             return Response::error('Consulta no disponible. Compruebe el servicio local de PostgreSQL.');
         } catch (Throwable) {
-            return Response::error('No se pudo completar la consulta en Revenia.');
+            return Response::error('No se pudo completar la consulta en Concilia.');
         } finally {
             Log::channel('mcp')->info('consulta', ['herramienta' => $this->name(), 'resultado' => $result,
                 'duracion_ms' => round((hrtime(true) - $start) / 1e6, 1)]);

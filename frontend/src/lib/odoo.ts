@@ -28,7 +28,7 @@ export const odooReasons: Record<string, string> = {
   odoo_paused: 'La conexión fue desactivada o modificada.',
   odoo_rejected:
     'Odoo rechazó la llamada. Revisa el módulo, los permisos y el registro del servidor.',
-  odoo_document: 'El documento debe estar aceptado en Revenia.',
+  odoo_document: 'El documento debe estar aceptado en Concilia.',
   odoo_map_anonymous:
     'Vincula el contacto de Odoo para las boletas sin cliente identificado.',
   odoo_map_customer: 'Falta vincular el cliente histórico.',

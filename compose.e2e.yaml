@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: deploy/docker/e2e.Dockerfile
     environment: &test-environment
-      APP_NAME: Revenia
+      APP_NAME: Concilia
       APP_ENV: testing
       APP_DEBUG: "false"
       APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
@@ -35,7 +35,7 @@ services:
       MAIL_HOST: mailpit
       MAIL_PORT: "1025"
       MAIL_FROM_ADDRESS: demo@facturly.test
-      MAIL_FROM_NAME: Revenia
+      MAIL_FROM_NAME: Concilia
       BCRYPT_ROUNDS: "4"
       MP_SANDBOX_ENABLED: "true"
       MP_TEST_ACCESS_TOKEN: synthetic-e2e-token-not-real

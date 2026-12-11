@@ -1,4 +1,4 @@
-# Interfaz Revenia
+# Interfaz Concilia
 
 Desde la raíz del repositorio:
 

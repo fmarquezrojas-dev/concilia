@@ -31,7 +31,7 @@ class CreateCompanyUser
                     User::class,
                 );
 
-                $limit = (int) config('revenia.users_per_company');
+                $limit = (int) config('concilia.users_per_company');
 
                 if ($company->users()->count() >= $limit) {
                     throw ValidationException::withMessages([

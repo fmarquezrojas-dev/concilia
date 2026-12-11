@@ -91,7 +91,7 @@ final class OdooController extends Controller
                 'odoo_mapping' => 'La compañía debe tener un diario de ventas y una cuenta de ingresos visibles para el usuario técnico.',
                 'odoo_endpoint' => 'El despliegue no habilitó este destino.',
                 'odoo_unavailable' => 'No se pudo confirmar la conexión con Odoo.',
-                default => 'Verifica Odoo 18, el módulo de Revenia, el UUID de empresa y los permisos de facturación.',
+                default => 'Verifica Odoo 18, el módulo de Concilia, el UUID de empresa y los permisos de facturación.',
             }]);
         }
     }

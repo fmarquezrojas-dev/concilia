@@ -19,7 +19,7 @@ function ViewerReady {
         try { $response = $request.GetResponse() }
         catch [Net.WebException] { $response = $_.Exception.Response }
         if ($response) {
-            try { if ([int]$response.StatusCode -eq 401 -and $response.Headers['WWW-Authenticate'] -like '*Revenia*') { return } }
+            try { if ([int]$response.StatusCode -eq 401 -and $response.Headers['WWW-Authenticate'] -match 'Concilia|Revenia') { return } }
             finally { $response.Dispose() }
         }
         Start-Sleep -Milliseconds 250
@@ -239,14 +239,14 @@ function RecordExactResult($report) {
     $st.phase='verified'
     WriteState
 }
-function Restore-Revenia {
+function Restore-Concilia {
     $Package = ExternalPath $Package
     $m = ValidatePackage $Package $ExpectedManifestHash
     $engine = LocalEngine
     if ($Port -in $m.source.ports -or $Port -in @(5173,8000,8025,8069,5432) -or
         $Port -in @([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | ForEach-Object Port)) { throw 'El puerto coincide con el origen o esta ocupado.' }
     $token = [guid]::NewGuid().ToString('N').Substring(0,12)
-    $project = 'revenia-restore-'+$token
+    $project = 'concilia-restore-'+$token
     $dbName = 'rv_restore_'+$token
     if ($project -eq $m.source.project -or $dbName -eq $m.source.database.db) { throw 'El destino coincide con el origen.' }
     if (!$PhpImage) { $PhpImage=$m.versions.php_image }
@@ -352,7 +352,7 @@ function Initialize-Recovery($m) {
 function Manage-Recovery([string]$Operation) {
     $Instance = ExternalPath $Instance
     $st = ReadJson (Join-Path $Instance 'instance.json')
-    if ($st.project -notmatch '^revenia-restore-([a-f0-9]{12})$' -or $st.database -cne ('rv_restore_'+$Matches[1]) -or
+    if ($st.project -notmatch '^(?:concilia|revenia)-restore-([a-f0-9]{12})$' -or $st.database -cne ('rv_restore_'+$Matches[1]) -or
         (Split-Path -Leaf $Instance) -cne $st.project -or $st.repo -ne $Repo -or (LocalEngine) -ne $st.engine) { throw 'La identidad local de la instancia no coincide.' }
     $rv=RecoveryVars
     if ($Operation -eq 'Remove') {

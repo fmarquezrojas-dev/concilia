@@ -30,7 +30,7 @@ def api(path):
 
 for attempt in range(60):
     try:
-        if b"Revenia" in request("/"):
+        if b"Concilia" in request("/"):
             break
     except (OSError, urllib.error.URLError):
         pass

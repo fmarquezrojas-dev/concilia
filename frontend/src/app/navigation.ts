@@ -18,8 +18,8 @@ export type PageKey = keyof typeof pages
 export function safeDestination(value: string | null): string {
   if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/dashboard'
   let url: URL
-  try { url = new URL(value, 'https://revenia.invalid') } catch { return '/dashboard' }
-  if (url.origin !== 'https://revenia.invalid') return '/dashboard'
+  try { url = new URL(value, 'https://concilia.invalid') } catch { return '/dashboard' }
+  if (url.origin !== 'https://concilia.invalid') return '/dashboard'
   const path = url.pathname.replace(/\/$/, '')
   const [section, id, action, ...rest] = path.slice(1).split('/')
   if (!Object.hasOwn(pages, section) || rest.length) return '/dashboard'

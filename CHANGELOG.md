@@ -3,7 +3,7 @@
 ## Mantenimiento posterior a v0.1.0-rc.2
 
 - La ficha técnica 1.5.1 y la guía describen las consultas locales de cobranza, sus permisos y la revocación.
-- El lanzador genérico se encuentra en `scripts/mcp/revenia.ps1`. La configuración de clientes se mantiene en cada equipo. Los perfiles locales y las credenciales vigentes conservan su validez.
+- El lanzador genérico se encuentra en `scripts/mcp/concilia.ps1`. La configuración de clientes se mantiene en cada equipo. Los perfiles locales y las credenciales vigentes conservan su validez.
 - Se retiraron dos herramientas de desarrollo sin uso y sus dependencias exclusivas. Las versiones de las dependencias de ejecución se conservan.
 
 ## v0.1.0-rc.2 · candidata de cobranza
@@ -23,7 +23,7 @@ Documentacion de producto, arquitectura, decisiones con pruebas, arranque reprod
 
 ## 2026-11-13
 
-### Cambio de nombre de Facturly a Revenia
+### Cambio de nombre de Facturly a Concilia
 
 Interfaz, monograma R, favicon, metadatos, paquetes raiz y marca de nuevos PDF/correos actualizados. Se preservaron datos, documentos historicos, credenciales y configuracion operativa. Compose, bases, cookies y prefijos conservan identificadores facturly por compatibilidad.
 

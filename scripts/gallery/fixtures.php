@@ -18,7 +18,7 @@ $app = require '/app/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 $identity = DB::selectOne('SELECT current_database() AS db, current_user AS role, system_identifier::text AS cluster FROM pg_control_system()');
 if (! app()->environment('local') || ! config('issuance.demo_controls') || config('odoo.enabled') || config('payments.enabled')
-    || $identity->db !== 'facturly' || $identity->role !== 'facturly' || $identity->cluster !== getenv('REVENIA_GALLERY_CLUSTER')) {
+    || $identity->db !== 'facturly' || $identity->role !== 'facturly' || $identity->cluster !== getenv('CONCILIA_GALLERY_CLUSTER')) {
     throw new RuntimeException('La galería requiere el clúster de demostración efímero del runner.');
 }
 $owner = User::where('email', 'owner@alfa.example.test')->firstOrFail();

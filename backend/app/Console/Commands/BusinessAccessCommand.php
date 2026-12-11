@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 
 class BusinessAccessCommand extends Command
 {
-    protected $signature = 'revenia:mcp-access {action : grant o revoke} {digest? : SHA-256 de la credencial generada en Windows}';
+    protected $signature = 'concilia:mcp-access {action : grant o revoke} {digest? : SHA-256 de la credencial generada en Windows}';
 
     protected $description = 'Autoriza o revoca las consultas locales de cobranza para el usuario autenticado';
 
@@ -30,8 +30,8 @@ class BusinessAccessCommand extends Command
             return self::FAILURE;
         }
 
-        $email = Str::lower(trim((string) $this->ask('Correo de su cuenta Revenia')));
-        $password = $this->secret('Contraseña de Revenia', false);
+        $email = Str::lower(trim((string) $this->ask('Correo de su cuenta Concilia')));
+        $password = $this->secret('Contraseña de Concilia', false);
         try {
             $ok = DB::transaction(function () use ($email, $password, $grant, $digest): bool {
                 $user = User::where('email', $email)->lockForUpdate()->first();
@@ -49,7 +49,7 @@ class BusinessAccessCommand extends Command
                 return true;
             });
         } catch (QueryException) {
-            $this->error('Compruebe la disponibilidad de la base local de Revenia.');
+            $this->error('Compruebe la disponibilidad de la base local de Concilia.');
 
             return self::FAILURE;
         }

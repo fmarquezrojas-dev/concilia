@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-La candidata de software **v0.1.0-rc.2** reúne el circuito de cobranza y la validación del bloque 11. La edición documental vigente es **1.5.1**. [Ficha técnica](ficha/Revenia-v1.5.1.pdf) · [Informe y resultados](testing/test-report.md)
+La candidata de software **v0.1.0-rc.2** reúne el circuito de cobranza y la validación del bloque 11. La edición documental vigente es **1.5.1**. [Ficha técnica](ficha/Concilia-v1.5.1.pdf) · [Informe y resultados](testing/test-report.md)
 
 | Área | Evidencia disponible | Validación restante |
 | --- | --- | --- |

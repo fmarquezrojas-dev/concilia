@@ -9,7 +9,7 @@ use Laravel\Mcp\Server;
 
 class BusinessServer extends Server
 {
-    protected string $name = 'Consultas de Revenia';
+    protected string $name = 'Consultas de Concilia';
 
     protected string $version = '1.0.0';
 

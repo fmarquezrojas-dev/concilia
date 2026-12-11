@@ -23,7 +23,7 @@ $endpoint = if ($env:DOCKER_HOST -and -not $env:DOCKER_CONTEXT) {
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo comprobar el contexto local de Docker.' }
 }
 if ($endpoint -notmatch '^npipe:////\./pipe/[^/\\]+$') {
-    throw 'Seleccione el contexto local de Docker Desktop de Windows antes de conectar Revenia.'
+    throw 'Seleccione el contexto local de Docker Desktop de Windows antes de conectar Concilia.'
 }
 
 if ($Action -eq 'Serve') {
@@ -32,12 +32,12 @@ if ($Action -eq 'Serve') {
     $start.FileName = $dockerPath
     $start.WorkingDirectory = $root
     $start.UseShellExecute = $false
-    $start.Arguments = 'compose -f compose.yaml -f compose.override.yaml run --rm --no-deps -T --pull never -e REVENIA_MCP_TOKEN -e APP_DEBUG=false app php artisan mcp:start revenia'
-    $start.EnvironmentVariables.Remove('REVENIA_MCP_TOKEN')
+    $start.Arguments = 'compose -f compose.yaml -f compose.override.yaml run --rm --no-deps -T --pull never -e CONCILIA_MCP_TOKEN -e APP_DEBUG=false app php artisan mcp:start concilia'
+    $start.EnvironmentVariables.Remove('CONCILIA_MCP_TOKEN')
     if (Test-Path -LiteralPath $credentialPath -PathType Leaf) {
         $protected = ConvertTo-SecureString ([IO.File]::ReadAllText($credentialPath))
         try {
-            $start.EnvironmentVariables['REVENIA_MCP_TOKEN'] = [Net.NetworkCredential]::new('', $protected).Password
+            $start.EnvironmentVariables['CONCILIA_MCP_TOKEN'] = [Net.NetworkCredential]::new('', $protected).Password
         } finally {
             $protected.Dispose()
         }
@@ -48,7 +48,7 @@ if ($Action -eq 'Serve') {
 }
 
 if ($Action -eq 'Revoke') {
-    & $dockerPath @composeArgs app php artisan revenia:mcp-access revoke
+    & $dockerPath @composeArgs app php artisan concilia:mcp-access revoke
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     if (Test-Path -LiteralPath $credentialPath -PathType Leaf) {
         Remove-Item -LiteralPath $credentialPath
@@ -70,7 +70,7 @@ try {
     [void][IO.Directory]::CreateDirectory($profilePath)
     $tempPath = Join-Path $profilePath ([Guid]::NewGuid().ToString('N') + '.tmp')
     [IO.File]::WriteAllText($tempPath, $encrypted)
-    & $dockerPath @composeArgs app php artisan revenia:mcp-access grant (Get-Digest $secret)
+    & $dockerPath @composeArgs app php artisan concilia:mcp-access grant (Get-Digest $secret)
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     if ([IO.File]::Exists($credentialPath)) {
         [IO.File]::Replace($tempPath, $credentialPath, [System.Management.Automation.Language.NullString]::Value)

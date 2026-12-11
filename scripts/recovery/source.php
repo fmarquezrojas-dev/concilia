@@ -14,7 +14,7 @@ try {
         'php' => PHP_VERSION, 'laravel' => $app->version(), 'horizon' => Composer\InstalledVersions::getPrettyVersion('laravel/horizon'), 'local' => config('filesystems.disks.local.root'),
         'documents' => config('filesystems.disks.documents.root'), 'has_key' => (bool) config('app.key')], JSON_THROW_ON_ERROR);
 } catch (Throwable) {
-    fwrite(STDERR, "No se pudo identificar la configuracion efectiva de Revenia.\n");
+    fwrite(STDERR, "No se pudo identificar la configuracion efectiva de Concilia.\n");
     exit(1);
 }
 

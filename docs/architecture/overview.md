@@ -1,4 +1,4 @@
-# Arquitectura de Revenia
+# Arquitectura de Concilia
 
 La descripción corresponde al código del monorepo, no a una arquitectura distribuida hipotética. Es una API Laravel y una SPA React con procesos separados para HTTP, colas y tareas programadas.
 

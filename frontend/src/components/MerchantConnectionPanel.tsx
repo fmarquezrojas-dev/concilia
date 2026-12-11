@@ -73,7 +73,7 @@ export default function MerchantConnectionPanel({ onSessionExpired, onSavingChan
         {data.collector_id && <div><dt>Receptor verificado</dt><dd>{data.nickname} · {data.collector_id}</dd></div>}
         {data.verified_at && <div><dt>Última verificación correcta</dt><dd>{new Date(data.verified_at).toLocaleString('es-PE', { timeZone: 'America/Lima' })} (Lima)</dd></div>}
       </dl>
-      {!data.ready && <p>Para habilitar los enlaces, el administrador de Revenia debe configurar el entorno y las URL públicas de notificación y retorno.</p>}
+      {!data.ready && <p>Para habilitar los enlaces, el administrador de Concilia debe configurar el entorno y las URL públicas de notificación y retorno.</p>}
       {data.webhook_url && <p>En la aplicación de Mercado Pago, configura el evento Pagos para esta URL de pruebas. <code className="webhook-url">{data.webhook_url}</code></p>}
       <form onSubmit={save} autoComplete="off" aria-busy={busy}>
         <fieldset disabled={busy}><legend>{data.status === 'connected' ? 'Actualizar credenciales o cambiar de cuenta' : 'Vincular cuenta vendedora'}</legend>

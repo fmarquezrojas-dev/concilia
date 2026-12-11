@@ -18,7 +18,7 @@ def scaled(value, multiplier=100, exact=False):
 class Company(models.Model):
     _inherit = "res.company"
 
-    revenia_tenant = fields.Char(string="UUID de empresa en Revenia", copy=False)
+    revenia_tenant = fields.Char(string="UUID de empresa en Concilia", copy=False)
 
     @api.constrains("revenia_tenant")
     def _check_tenant(self):
@@ -60,10 +60,10 @@ class Move(models.Model):
 
     revenia_key = fields.Char(string="Clave de origen", readonly=True, copy=False)
     revenia_simulated = fields.Boolean(
-        string="Emisión simulada en Revenia", readonly=True, copy=False
+        string="Emisión simulada en Concilia", readonly=True, copy=False
     )
     revenia_type = fields.Char(string="Tipo de origen", readonly=True, copy=False)
-    revenia_number = fields.Char(string="Número en Revenia", readonly=True, copy=False)
+    revenia_number = fields.Char(string="Número en Concilia", readonly=True, copy=False)
 
     revenia_credit_reason = fields.Char(copy=False, readonly=True)
     revenia_customer_key = fields.Char(copy=False, readonly=True)
@@ -74,7 +74,7 @@ class Move(models.Model):
         (
             "revenia_origin_unique",
             "unique(revenia_key)",
-            "Ya existe este comprobante de Revenia.",
+            "Ya existe este comprobante de Concilia.",
         ),
     ]
 
@@ -86,7 +86,7 @@ class Move(models.Model):
             context.get("default_revenia_key")
             or any(v.get("revenia_key") for v in vals_list)
         ):
-            raise AccessError("La clave se asigna desde el conector de Revenia.")
+            raise AccessError("La clave se asigna desde el conector de Concilia.")
         return super(Move, self.with_context(context)).create(vals_list)
 
     def write(self, vals):

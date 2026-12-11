@@ -24,14 +24,14 @@ function AssertPaused([string]$ProjectName) {
         }
     }
 }
-function Backup-Revenia {
+function Backup-Concilia {
     $engine = LocalEngine
     $appId = SourceId 'app'
     $dbId = SourceId 'db'
     $app = Container $appId
     $pg = Container $dbId
     $project = Label $app 'com.docker.compose.project'
-    if (!$app.State.Running -or !$pg.State.Running -or !$project -or $project -like 'revenia-restore-*' -or
+    if (!$app.State.Running -or !$pg.State.Running -or !$project -or $project -match '^(?:concilia|revenia)-restore-' -or
         (Label $pg 'com.docker.compose.project') -ne $project -or (Label $app 'com.docker.compose.service') -ne 'app' -or (Label $pg 'com.docker.compose.service') -ne 'db') {
         throw 'Se requieren la app y PostgreSQL del proyecto de origen en ejecucion.'
     }
@@ -81,7 +81,7 @@ function Backup-Revenia {
     $base = ExternalPath $Destination
     $protected = @(SourceBindDirectories $app @($meta.local,$meta.documents))
     OutsidePrivateDisks $base $protected
-    $name = 'revenia-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
+    $name = 'concilia-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
     $complete = ExternalPath (Join-Path $base $name)
     $partial = $complete + '.partial'
     Write-Host "Origen: $project / $($meta.db) (PostgreSQL $($identity.pg)). Destino: $complete"
@@ -135,7 +135,7 @@ function Backup-Revenia {
     })
     $pending = @(Get-ChildItem -File -LiteralPath (Join-Path $Repo 'backend/database/migrations') -Filter '*.php' | Where-Object { $_.BaseName -notin $applied.name } | Sort-Object Name | ForEach-Object BaseName)
     $manifest = [ordered]@{
-        format='revenia-backup-1'; status='complete'; started_utc=$started; completed_utc=(Utc); seconds=$watch.Elapsed.TotalSeconds
+        format='concilia-backup-1'; status='complete'; started_utc=$started; completed_utc=(Utc); seconds=$watch.Elapsed.TotalSeconds
         payload_bytes=($files | Measure-Object bytes -Sum).Sum; files=$files
         source=[ordered]@{project=$project; engine=$engine; database=$identity; private_bind_dirs=$protected; volumes=@($volumes | Sort-Object -Unique); ports=@($ports | Sort-Object -Unique); documents=$meta.documents}
         versions=[ordered]@{php=$meta.php; laravel=$meta.laravel; horizon=$meta.horizon; images=$images; php_image=$app.Image; pg_image=$pg.Image; docker=(Dkr @('version','--format','{{.Server.Version}}') 'version de Docker'); compose=(Dkr @('compose','version','--short') 'version de Compose')}

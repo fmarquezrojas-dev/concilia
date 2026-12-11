@@ -42,7 +42,7 @@ export default function AppShell({ user, busy, saving, onLogout, children }: Pro
     drawer.current?.close()
     if (userMenu.current) userMenu.current.open = false
     const segment = location.pathname.split('/')[2]
-    document.title = `${segment === 'new' ? 'Nuevo registro - ' : ''}${page?.title ?? 'Página no encontrada'} | Revenia`
+    document.title = `${segment === 'new' ? 'Nuevo registro - ' : ''}${page?.title ?? 'Página no encontrada'} | Concilia`
     const timer = window.setTimeout(() => {
       const form = document.querySelector<HTMLFormElement>('#main-content form')
       if (form) form.querySelector<HTMLElement>('input:not([readonly]), select, textarea')?.focus()
@@ -51,7 +51,7 @@ export default function AppShell({ user, busy, saving, onLogout, children }: Pro
     return () => window.clearTimeout(timer)
   }, [location.pathname, page])
   const navigation = (mobile: boolean) => <>
-    <Link to="/dashboard" className="brand"><span className="brand-mark" aria-hidden="true">R</span><span>Revenia</span></Link>
+    <Link to="/dashboard" className="brand"><span className="brand-mark" aria-hidden="true">C</span><span>Concilia</span></Link>
     <div className="company-context"><span className="eyebrow">EMPRESA ACTUAL</span><strong>{user.company.trade_name || user.company.legal_name}</strong><span className="muted">Espacio de trabajo</span></div>
     <nav aria-label={mobile ? 'Navegación móvil' : 'Navegación principal'}>
       {['Operación', 'Tesorería', 'Configuración', 'Cuenta'].map((group) => {
@@ -79,7 +79,7 @@ export default function AppShell({ user, busy, saving, onLogout, children }: Pro
       <div className="workspace-body">
         <header className="workspace-header"><div className="header-context">
           <button ref={menuButton} className="icon-button mobile-menu" aria-label="Abrir menú" aria-expanded={open} onClick={() => { drawer.current?.showModal(); setOpen(true) }}><Menu aria-hidden="true" /></button>
-          <span className="header-section">{page?.group ?? 'Revenia'}<span aria-hidden="true"> / </span><strong>{page?.title ?? 'Página no encontrada'}</strong></span>
+          <span className="header-section">{page?.group ?? 'Concilia'}<span aria-hidden="true"> / </span><strong>{page?.title ?? 'Página no encontrada'}</strong></span>
         </div>
         <details className="user-menu" ref={userMenu} onToggle={(event) => event.currentTarget.querySelector('summary')?.setAttribute('aria-expanded', String(event.currentTarget.open))} onKeyDown={(event) => { if (event.key === 'Escape' && userMenu.current) { userMenu.current.open = false; userMenu.current.querySelector('summary')?.focus() } }}>
           <summary aria-label={`Menú de ${user.name}, ${user.role_label}`} aria-expanded="false"><span className="avatar" aria-hidden="true">{user.name.slice(0, 1).toUpperCase()}</span><span className="user-menu-name">{user.name}<small>{user.role_label}</small></span><ChevronDown size={16} aria-hidden="true" /></summary>
@@ -87,7 +87,7 @@ export default function AppShell({ user, busy, saving, onLogout, children }: Pro
             if (!guard.current.dirty || window.confirm('Tienes cambios sin guardar. ¿Cerrar sesión y descartarlos?')) { guard.current = { dirty: false, saving: false }; void onLogout() }
           }}><LogOut size={17} aria-hidden="true" />{busy ? 'Cerrando sesión…' : 'Cerrar sesión'}</button></div>
         </details></header>
-        <main id="main-content" className="main-content"><div className="page-heading"><span className="eyebrow">{page?.group ?? 'Revenia'}</span><h1 ref={heading} tabIndex={-1}>{page?.title ?? 'Página no encontrada'}</h1><p>{page?.description ?? 'Comprueba la dirección o vuelve a una sección disponible.'}</p></div>{children}</main>
+        <main id="main-content" className="main-content"><div className="page-heading"><span className="eyebrow">{page?.group ?? 'Concilia'}</span><h1 ref={heading} tabIndex={-1}>{page?.title ?? 'Página no encontrada'}</h1><p>{page?.description ?? 'Comprueba la dirección o vuelve a una sección disponible.'}</p></div>{children}</main>
       </div>
     </div>
   </FormGuardContext.Provider>

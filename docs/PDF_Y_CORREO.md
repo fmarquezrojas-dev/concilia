@@ -100,7 +100,7 @@ envio pero antes del registro. Toda excepcion dentro de SMTP se clasifica de for
 conservadora como unknown. Un lease abandonado tambien es unknown. No se reintenta
 automaticamente ni se permite otra solicitud mientras exista un resultado incierto.
 
-Revisar Mailpit/proveedor por message_id y X-Revenia-Delivery. Solo tras verificar:
+Revisar Mailpit/proveedor por message_id y X-Concilia-Delivery. Solo tras verificar:
 
 ```powershell
 docker compose exec -T app php artisan delivery:resolve UUID_ENTREGA sent --confirmed

@@ -49,7 +49,7 @@ export default function App() {
   const location = useLocation()
   const navigate = useNavigate()
   const locationRef = useRef(location)
-  useEffect(() => { locationRef.current = location; if (location.pathname === '/acceso') document.title = 'Acceso | Revenia' }, [location])
+  useEffect(() => { locationRef.current = location; if (location.pathname === '/acceso') document.title = 'Acceso | Concilia' }, [location])
   const [visiblePassword, setVisiblePassword] = useState(false)
   const loginLock = useRef(false)
 

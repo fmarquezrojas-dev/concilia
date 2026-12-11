@@ -8,7 +8,7 @@ Ejecutar desde una copia nueva:
 
 ```powershell
 # Una sola vez en el clon nuevo. Compose recordará su proyecto en esta carpeta.
-Set-Content -Path .env -Encoding ascii -Value ("COMPOSE_PROJECT_NAME=revenia-eval-" + [guid]::NewGuid().ToString("N").Substring(0,8))
+Set-Content -Path .env -Encoding ascii -Value ("COMPOSE_PROJECT_NAME=concilia-eval-" + [guid]::NewGuid().ToString("N").Substring(0,8))
 Copy-Item backend/.env.example backend/.env
 docker compose build
 docker compose up -d --wait db redis mailpit

@@ -2,7 +2,7 @@
 
 ## Acceso
 
-Abre la interfaz local en `http://localhost:5173`. En **Inicia sesión**, usa tu correo y contraseña y pulsa **Ingresar**. El navegador puede guardar y autocompletar las credenciales. **Mantener mi sesión en este dispositivo** permite a Laravel restaurar una sesión autorizada. Al volver desde un enlace interno, Revenia recupera la pantalla y comprueba los permisos. **Cerrar sesión** invalida el recuerdo en ese navegador.
+Abre la interfaz local en `http://localhost:5173`. En **Inicia sesión**, usa tu correo y contraseña y pulsa **Ingresar**. El navegador puede guardar y autocompletar las credenciales. **Mantener mi sesión en este dispositivo** permite a Laravel restaurar una sesión autorizada. Al volver desde un enlace interno, Concilia recupera la pantalla y comprueba los permisos. **Cerrar sesión** invalida el recuerdo en ese navegador.
 
 ## Navegación
 
@@ -64,7 +64,7 @@ El dueño puede elegir a otro dueño o a un emisor activo de la misma empresa. U
 
 **Compromisos.** Introduce un importe positivo en la moneda del documento, hasta el saldo vigente, y la fecha acordada. Hay un solo compromiso activo por comprobante. Si dos personas modifican la misma ficha a la vez, la segunda debe actualizarla antes de guardar. Al reprogramar, indica el **nuevo importe pendiente** y el motivo. El total del acuerdo pasa a ser lo ya acreditado más ese pendiente. Las fechas e importes anteriores quedan en el historial.
 
-**Cumplimiento.** Revenia acredita pagos aprobados, confirmados después de abrir el acuerdo, aplicados al mismo documento y moneda, sin reembolso ni revisión. Los pagos que ya estaban aplicados al registrar el compromiso quedan excluidos. Una reprogramación mantiene el inicio original y vuelve a calcular la evidencia. **Confirmar cumplimiento** comprueba los pagos nuevamente y guarda cuánto aportó cada uno. Si un ajuste posterior invalida esa evidencia, el cierre histórico muestra **en revisión**. Los créditos aceptados reducen la cartera y pueden requerir revisar el acuerdo. El acuerdo conserva por separado el dinero acreditado y el importe pendiente. Crear o cerrar un compromiso conserva los importes financieros y el vencimiento del comprobante.
+**Cumplimiento.** Concilia acredita pagos aprobados, confirmados después de abrir el acuerdo, aplicados al mismo documento y moneda, sin reembolso ni revisión. Los pagos que ya estaban aplicados al registrar el compromiso quedan excluidos. Una reprogramación mantiene el inicio original y vuelve a calcular la evidencia. **Confirmar cumplimiento** comprueba los pagos nuevamente y guarda cuánto aportó cada uno. Si un ajuste posterior invalida esa evidencia, el cierre histórico muestra **en revisión**. Los créditos aceptados reducen la cartera y pueden requerir revisar el acuerdo. El acuerdo conserva por separado el dinero acreditado y el importe pendiente. Crear o cerrar un compromiso conserva los importes financieros y el vencimiento del comprobante.
 
 En **Cuentas por cobrar → Mi agenda / Agenda del equipo**, filtra por cliente, moneda, fechas de acción o compromiso y, en la vista de equipo, por responsable. Cada indicador abre su listado con los mismos filtros. Las acciones para hoy y los atrasos usan **America/Lima**. Un compromiso vence al pasar la fecha acordada si todavía queda importe por cubrir. La agenda muestra una fila por comprobante con saldo positivo y páginas de 20 documentos.
 
@@ -72,7 +72,7 @@ Para habilitar el módulo, respalda primero la instalación y aplica las migraci
 
 ## Tesorería → Cobros bancarios
 
-El dueño configura las **Cuentas receptoras** mediante alias, entidad financiera, moneda y estado. La moneda se fija al crear la cuenta. Desactivarla impide registrar nuevos ingresos y permite terminar de gestionar los históricos. Revenia conserva la referencia a la cuenta y prescinde de números de cuenta, claves y conexiones bancarias.
+El dueño configura las **Cuentas receptoras** mediante alias, entidad financiera, moneda y estado. La moneda se fija al crear la cuenta. Desactivarla impide registrar nuevos ingresos y permite terminar de gestionar los históricos. Concilia conserva la referencia a la cuenta y prescinde de números de cuenta, claves y conexiones bancarias.
 
 | Rol | Operaciones |
 | --- | --- |
@@ -96,7 +96,7 @@ La migración `2026_11_21_000002_add_bank_receipts.php` sigue a la de Seguimient
 | Operación | Quién recibe el pago | Quién la gestiona |
 | --- | --- | --- |
 | Pago de factura o boleta en PEN | La cuenta de la empresa emisora vinculada en **Configuración → Cobros** | Dueño y emisor crean enlaces. El dueño solicita conciliación. El contador consulta |
-| Contratación o renovación en **Plan y consumo** | La cuenta de la plataforma Revenia | El dueño contrata o renueva. Todos los roles pueden consultar el consumo |
+| Contratación o renovación en **Plan y consumo** | La cuenta de la plataforma Concilia | El dueño contrata o renueva. Todos los roles pueden consultar el consumo |
 
 **Entorno de pruebas.** El adaptador utiliza Checkout Pro de Mercado Pago Perú. El dueño registra el Access Token de su vendedor de pruebas y la clave de firma de su aplicación en **Cobros**. **Verificar y vincular** comprueba la identidad y muestra el identificador del receptor y la fecha de verificación. La pantalla muestra la URL de Webhooks de la empresa cuando el entorno está listo. Una conexión puede desactivarse o sustituirse. Las órdenes conservan su receptor original.
 
@@ -124,11 +124,11 @@ Los tres roles activos consultan su empresa. Dueño y emisor pueden **Registrar 
 
 ## Configuración → Integraciones → Odoo
 
-Revenia transfiere facturas y boletas aceptadas a facturas de cliente en borrador de **Odoo Community 18.0**. Las notas de crédito aceptadas se crean como rectificativas en borrador, vinculadas al original por su ID de Odoo. Se conservan la numeración de Revenia, el cliente histórico, las líneas, moneda, impuestos e importes. La aceptación tributaria simulada en Revenia y la revisión contable en Odoo son estados independientes.
+Concilia transfiere facturas y boletas aceptadas a facturas de cliente en borrador de **Odoo Community 18.0**. Las notas de crédito aceptadas se crean como rectificativas en borrador, vinculadas al original por su ID de Odoo. Se conservan la numeración de Concilia, el cliente histórico, las líneas, moneda, impuestos e importes. La aceptación tributaria simulada en Concilia y la revisión contable en Odoo son estados independientes.
 
-1. Aplica las migraciones locales e instala en tu Odoo el módulo de Facturación (`account`) y el [módulo de Revenia](../integrations/odoo/revenia_bridge). La [guía local](ODOO.md) incluye un perfil Docker opcional para Odoo con base propia. Prepara el diario, la cuenta de ingresos, las monedas, unidades, clientes e impuestos de la compañía. Usa un usuario técnico con acceso de facturación a esa compañía y una clave API.
+1. Aplica las migraciones locales e instala en tu Odoo el módulo de Facturación (`account`) y el [módulo de Concilia](../integrations/odoo/revenia_bridge). La [guía local](ODOO.md) incluye un perfil Docker opcional para Odoo con base propia. Prepara el diario, la cuenta de ingresos, las monedas, unidades, clientes e impuestos de la compañía. Usa un usuario técnico con acceso de facturación a esa compañía y una clave API.
 2. El administrador de despliegue autoriza el destino y su base mediante `ODOO_ENDPOINTS` y activa `ODOO_ENABLED` en el entorno del backend. Ambos vienen desactivados o vacíos. Recarga la configuración de Laravel, el trabajador y el planificador.
-3. En **Configuración → Integraciones**, el dueño copia el UUID de Revenia al campo **UUID de empresa en Revenia** de la compañía en Odoo. Selecciona el destino, indica el ID de compañía, usuario y clave, y pulsa **Verificar y guardar**. Revisa el nombre de la compañía obtenido del servidor.
+3. En **Configuración → Integraciones**, el dueño copia el UUID de Concilia al campo **UUID de empresa en Concilia** de la compañía en Odoo. Selecciona el destino, indica el ID de compañía, usuario y clave, y pulsa **Verificar y guardar**. Revisa el nombre de la compañía obtenido del servidor.
 4. Registra las **Correspondencias** por sus IDs estables y pulsa **Habilitar transferencias**. Las próximas aceptaciones entran en cola. Para un comprobante histórico aceptado, el dueño puede abrir el detalle y pulsar **Transferir este comprobante**.
 5. En **Comprobantes → Transferencia a Odoo** se muestran el último resultado, la compañía y el ID del documento externo. En **Incidencias → Transferencia a Odoo** se investiga la misma operación. El dueño configura, autoriza cambios de destino y solicita la recuperación. Emisor y contador consultan el resultado. El emisor conserva su permiso general para registrar una revisión en Incidencias.
 
@@ -144,18 +144,18 @@ Un cliente compatible con Model Context Protocol (MCP) puede consultar la carter
 
 ### Preparar la conexión en Windows
 
-Instale Revenia desde la rama actual siguiendo la [guía de desarrollo](development.md). Se requieren Windows PowerShell 5.1, el contexto local de Docker Desktop, la imagen de `app` y las dependencias de `backend/composer.lock`. Para leer saldos, PostgreSQL debe estar disponible con las migraciones de cartera aplicadas.
+Instale Concilia desde la rama actual siguiendo la [guía de desarrollo](development.md). Se requieren Windows PowerShell 5.1, el contexto local de Docker Desktop, la imagen de `app` y las dependencias de `backend/composer.lock`. Para leer saldos, PostgreSQL debe estar disponible con las migraciones de cartera aplicadas.
 
 1. En PowerShell, desde la raíz de la copia que desea consultar, obtenga las dos rutas.
 
    ```powershell
    $ejecutable = (Get-Command powershell.exe -CommandType Application).Source
-   $lanzador = (Resolve-Path -LiteralPath '.\scripts\mcp\revenia.ps1').Path
+   $lanzador = (Resolve-Path -LiteralPath '.\scripts\mcp\concilia.ps1').Path
    $ejecutable
    $lanzador
    ```
 
-2. En la configuración **personal** de su cliente, registre un servidor llamado `revenia` con transporte `stdio`. En el campo de ejecutable use el valor de `$ejecutable`. Pase cada argumento por separado, en este orden. El último argumento es la ruta completa del archivo, incluso si contiene espacios.
+2. En la configuración **personal** de su cliente, registre un servidor llamado `concilia` con transporte `stdio`. En el campo de ejecutable use el valor de `$ejecutable`. Pase cada argumento por separado, en este orden. El último argumento es la ruta completa del archivo, incluso si contiene espacios.
 
    ```powershell
    $argumentos = @('-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'RemoteSigned', '-File', $lanzador)
@@ -168,10 +168,10 @@ Instale Revenia desde la rama actual siguiendo la [guía de desarrollo](developm
 
    ```powershell
    docker compose up -d db
-   .\scripts\mcp\revenia.ps1 -Action Authorize
+   .\scripts\mcp\concilia.ps1 -Action Authorize
    ```
 
-   Introduzca su correo y contraseña de Revenia. La autorización dura 30 días. Sanctum guarda la huella de la credencial y Windows protege el secreto con DPAPI para el usuario y la copia del proyecto. Una autorización nueva sustituye a la anterior. Si ya tenía una credencial vigente en esta misma copia y cuenta de Windows, actualice la ruta del lanzador en el cliente. La credencial conserva su vencimiento.
+   Introduzca su correo y contraseña de Concilia. La autorización dura 30 días. Sanctum guarda la huella de la credencial y Windows protege el secreto con DPAPI para el usuario y la copia del proyecto. Una autorización nueva sustituye a la anterior. Si ya tenía una credencial vigente en esta misma copia y cuenta de Windows, actualice la ruta del lanzador en el cliente. La credencial conserva su vencimiento.
 
 4. Conecte o reinicie el servidor en su cliente y consulte su catálogo de herramientas (`tools/list`). El catálogo es público en el transporte local. Leer datos requiere autorización.
 
@@ -179,12 +179,12 @@ Instale Revenia desde la rama actual siguiendo la [guía de desarrollo](developm
 | --- | --- |
 | `resumen_cobranza` | Suma y número de cobros aplicados entre `from` y `to` inclusive, junto al saldo de cartera vigente en el momento de la consulta. Devuelve moneda, período, instante de cálculo y zona `America/Lima`. Predetermina el mes actual y PEN. Para USD solicita otro resumen. |
 | `listar_comprobantes_pendientes` | Facturas y boletas aceptadas con saldo positivo. Admite `q` para cliente o número, `currency`, `due_from`, `due_to`, `situation`, `sort` y `page`. Usa los tramos de antigüedad de Cuentas por cobrar, páginas de 20 y enlaces internos al detalle. |
-| `consultar_comprobante` | Recibe el UUID `id` y devuelve identificación, estado de emisión simulada e importe original. Para ventas aceptadas incluye créditos, reservas, pagos, saldo y revisión. Si hay una transferencia a Odoo, devuelve su estado, fecha y referencia registrados en Revenia. |
+| `consultar_comprobante` | Recibe el UUID `id` y devuelve identificación, estado de emisión simulada e importe original. Para ventas aceptadas incluye créditos, reservas, pagos, saldo y revisión. Si hay una transferencia a Odoo, devuelve su estado, fecha y referencia registrados en Concilia. |
 
 Los importes se expresan en céntimos de la moneda indicada. Los cobros pertenecen a clientes de la empresa. El dueño, emisor y contador activos consultan su propia empresa según la política de comprobantes. Cada llamada vuelve a validar el acceso y se ejecuta en una transacción PostgreSQL de solo lectura. El registro local `backend/storage/logs/mcp-AAAA-MM-DD.log` guarda el nombre de la herramienta, el resultado y la duración.
 
 Para revocar el acceso, ejecute el siguiente comando desde la raíz y vuelva a identificarse. La siguiente consulta comprobará la revocación incluso si el cliente continúa conectado.
 
 ```powershell
-.\scripts\mcp\revenia.ps1 -Action Revoke
+.\scripts\mcp\concilia.ps1 -Action Revoke
 ```

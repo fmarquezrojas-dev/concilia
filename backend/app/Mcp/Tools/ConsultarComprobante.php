@@ -22,7 +22,7 @@ class ConsultarComprobante extends BusinessTool
 
     public function schema(JsonSchema $schema): array
     {
-        return ['id' => $schema->string()->format('uuid')->required()->description('UUID del detalle de Revenia.')];
+        return ['id' => $schema->string()->format('uuid')->required()->description('UUID del detalle de Concilia.')];
     }
 
     protected function rules(array $input): array

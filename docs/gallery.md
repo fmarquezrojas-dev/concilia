@@ -1,4 +1,4 @@
-# Galería histórica de Revenia
+# Galería histórica de Concilia
 
 La [guía visual del README](../README.md#guía-visual-por-tarea) muestra la candidata actual. Estas capturas corresponden a una versión anterior. Conservan textos, navegación y datos de ese momento. La versión actual incorpora Cobros, el seguimiento de conciliaciones y las condiciones de pago.
 
@@ -17,7 +17,7 @@ La [guía visual del README](../README.md#guía-visual-por-tarea) muestra la can
 ## Resumen en móvil
 ![Dashboard movil](images/movil.png)
 
-[PDF sintetico generado por Revenia](examples/revenia-invoice.pdf): muestra expresa para revision publica, con aviso de simulacion. No es un PDF operativo privado. La plantilla actual identifica «Emisión tributaria simulada».
+[PDF sintetico generado por Concilia](examples/concilia-invoice.pdf): muestra expresa para revision publica, con aviso de simulacion. No es un PDF operativo privado. La plantilla actual identifica «Emisión tributaria simulada».
 
 ## Resumen con notas de crédito
 

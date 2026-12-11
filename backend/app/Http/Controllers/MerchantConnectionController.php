@@ -49,7 +49,7 @@ class MerchantConnectionController extends Controller
             $this->lockOwner($actor);
             $id = $identity['collector_id'];
             if ($id === (string) config('payments.collector_id') || DB::table('payment_orders')->where('receiver_kind', 'platform')->where('collector_id', $id)->exists()) {
-                throw ValidationException::withMessages(['access_token' => 'Esta cuenta está reservada para las suscripciones a Revenia.']);
+                throw ValidationException::withMessages(['access_token' => 'Esta cuenta está reservada para las suscripciones a Concilia.']);
             }
             $attributes = ['verification_error' => null, 'nickname' => $identity['nickname'], 'access_token' => Crypt::encryptString($data['access_token']),
                 'webhook_secret' => Crypt::encryptString($data['webhook_secret']), 'verified_at' => now(), 'updated_at' => now()];

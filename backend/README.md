@@ -1,4 +1,4 @@
-# Backend de Revenia
+# Backend de Concilia
 
 API Laravel 13 sobre PHP 8.4, PostgreSQL y Redis. Sesion y Sanctum, permisos por empresa, importes en centavos, emision simulada, PDF privado, correo, cobranza y cuotas transaccionales.
 

@@ -1,4 +1,4 @@
-name: Revenia verification
+name: Concilia verification
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      COMPOSE_PROJECT_NAME: revenia-install-${{ github.run_id }}-${{ github.run_attempt }}
+      COMPOSE_PROJECT_NAME: concilia-install-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - name: Instalar desde una copia nueva
@@ -116,8 +116,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && always()
         with:
-          name: revenia-gallery
-          path: ${{ runner.temp }}/revenia-gallery/*.png
+          name: concilia-gallery
+          path: ${{ runner.temp }}/concilia-gallery/*.png
       - name: Retirar la instalación del runner
         if: always()
         run: docker compose down --volumes
